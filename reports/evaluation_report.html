@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>SentimentAI 评估报告</title>
+<style>
+ body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#1F2937;max-width:960px;margin:0 auto;padding:28px 32px;line-height:1.65;background:#F7F9FC}
+ h1{color:#1F3A5F;font-size:26px;margin:0 0 4px;border-bottom:3px solid #2E75B6;padding-bottom:10px}
+ h2{color:#1F3A5F;font-size:19px;margin:26px 0 10px;border-left:5px solid #2E75B6;padding-left:10px}
+ .meta{color:#6B7A8A;font-size:13px;margin:6px 0 0}
+ table{border-collapse:collapse;width:100%;margin:10px 0 6px;background:#fff;font-size:14px;box-shadow:0 1px 3px rgba(20,40,70,.08)}
+ th,td{border:1px solid #C9D3DF;padding:8px 10px;text-align:center}
+ th{background:#1F3A5F;color:#fff;font-weight:600}
+ tr:nth-child(even) td{background:#F4F8FC}
+ tr.sum td{font-weight:700;background:#E8F0F9}
+ .cards{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 4px}
+ .card{flex:1;min-width:150px;background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 4px rgba(20,40,70,.10);border-top:4px solid #2E75B6}
+ .card .k{font-size:13px;color:#6B7A8A} .card .v{font-size:24px;font-weight:700;color:#1F3A5F;margin-top:2px}
+ .note{color:#6B7A8A;font-size:13px} .badge{display:inline-block;background:#E8F0F9;color:#1F3A5F;border-radius:12px;padding:2px 10px;font-size:13px;margin-right:6px}
+ footer{margin-top:28px;color:#6B7A8A;font-size:12px;border-top:1px solid #DDE3EA;padding-top:10px}
+</style></head><body>
+<h1>SentimentAI 评估报告</h1>
+<p class="meta">生成时间：2026-12-20 07:12:29 ｜ 训练数据：reviews.csv（1000 条）｜ 标签分布：{&#x27;负面&#x27;: 500, &#x27;正面&#x27;: 500} ｜ 训练/测试：800/200</p>
+<div class="cards">
+ <div class="card"><div class="k">测试集准确率</div><div class="v">97.50%</div></div>
+ <div class="card"><div class="k">宏 F1</div><div class="v">0.9750</div></div>
+ <div class="card"><div class="k">词表维度</div><div class="v">232</div></div>
+ <div class="card"><div class="k">入模特征</div><div class="v">232</div></div>
+</div>
+<h2>模型配置</h2>
+<p><span class="badge">多项式朴素贝叶斯 MultinomialNB</span><span class="badge">α = 1.0</span><span class="badge">否定修饰 = 开</span><span class="badge">Bigram = 关</span><span class="badge">卡方选择 = 关</span></p>
+<h2>分类指标（留出测试集）</h2>
+<table><tr><th>类别</th><th>精确率</th><th>召回率</th><th>F1</th><th>样本数</th></tr><tr><td>正面</td><td>0.9703</td><td>0.9800</td><td>0.9751</td><td>100</td></tr><tr><td>负面</td><td>0.9798</td><td>0.9700</td><td>0.9749</td><td>100</td></tr><tr class='sum'><td>宏平均</td><td>0.9750</td><td>0.9750</td><td>0.9750</td><td>200</td></tr><tr class='sum'><td>加权平均</td><td>0.9750</td><td>0.9750</td><td>0.9750</td><td>200</td></tr></table>
+<p class="note">训练集准确率 0.9750，与测试集准确率差值 0.0000，用于判断过拟合程度。</p>
+<h2>混淆矩阵</h2>
+<table><tr><th></th><th>预测：正面</th><th>预测：负面</th></tr><tr><th>真实：正面</th><td>98</td><td>2</td></tr><tr><th>真实：负面</th><td>3</td><td>97</td></tr></table>
+<h2>最具区分度的特征（log P(f|正面) − log P(f|负面)）</h2>
+<table><tr><th>特征</th><th>权重</th></tr><tr><td>垃圾</td><td>-3.3035</td></tr><tr><td>总体很失望</td><td>-3.3035</td></tr><tr><td>NOT_出色</td><td>-3.2234</td></tr><tr><td>劝大家不要买</td><td>-3.0411</td></tr><tr><td>非常满意</td><td>+2.9991</td></tr><tr><td>总体很满意</td><td>+2.9504</td></tr><tr><td>这次购物很糟心</td><td>-2.9357</td></tr><tr><td>总的来说不推荐</td><td>-2.8786</td></tr><tr><td>整体非常失望</td><td>-2.8786</td></tr><tr><td>NOT_优秀</td><td>-2.8487</td></tr></table>
+
+<h2>5 折交叉验证</h2><table><tr><th>折次</th><th>训练集</th><th>测试集</th><th>准确率</th><th>宏 F1</th></tr><tr><td>第 1 折</td><td>800</td><td>200</td><td>0.9650</td><td>0.9650</td></tr><tr><td>第 2 折</td><td>800</td><td>200</td><td>0.9450</td><td>0.9450</td></tr><tr><td>第 3 折</td><td>800</td><td>200</td><td>0.9650</td><td>0.9650</td></tr><tr><td>第 4 折</td><td>800</td><td>200</td><td>0.9850</td><td>0.9850</td></tr><tr><td>第 5 折</td><td>800</td><td>200</td><td>0.9750</td><td>0.9750</td></tr></table><p class='note'>准确率 0.9670 ± 0.0148，宏 F1 0.9670 ± 0.0148（均值 ± 标准差）</p>
+<h2>消融实验</h2><table><tr><th>配置</th><th>留出准确率</th><th>宏 F1</th><th>5 折 CV 准确率</th><th>词表维度</th><th>入模特征</th><th>训练耗时</th></tr><tr><td>A 基线：Unigram 词袋</td><td>0.9750</td><td>0.9750</td><td>0.9590 ± 0.0204</td><td>187</td><td>187</td><td>0.018s</td></tr><tr><td>B 基线 + Bigram 特征</td><td>0.9600</td><td>0.9600</td><td>0.9360 ± 0.0198</td><td>2852</td><td>2852</td><td>0.029s</td></tr><tr><td>C 基线 + 否定修饰特征</td><td>0.9750</td><td>0.9750</td><td>0.9670 ± 0.0148</td><td>232</td><td>232</td><td>0.019s</td></tr><tr><td>D 否定修饰 + Bigram</td><td>0.9550</td><td>0.9550</td><td>0.9520 ± 0.0160</td><td>2897</td><td>2897</td><td>0.036s</td></tr><tr><td>E 否定修饰 + 卡方特征选择</td><td>0.9650</td><td>0.9650</td><td>0.9620 ± 0.0175</td><td>232</td><td>150</td><td>0.033s</td></tr></table>
+<footer>SentimentAI 1.0 · 基于朴素贝叶斯的中文评论情感分析系统 · 本报告由 ResultExporter 自动生成</footer>
+</body></html>
