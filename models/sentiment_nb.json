@@ -1,6 +1,6 @@
 {
  "version": "1.0.0",
- "saved_at": "2026-12-20 07:12:29",
+ "saved_at": "2026-12-20 07:19:52",
  "config": {
   "alpha": 1.0,
   "use_bigram": false,
@@ -1094,9 +1094,9 @@
    ]
   ],
   "chi2_top": [],
-  "train_seconds": 0.019,
-  "eval_seconds": 0.0163,
-  "timestamp": "2026-12-20 07:12:29",
+  "train_seconds": 0.0192,
+  "eval_seconds": 0.0171,
+  "timestamp": "2026-12-20 07:19:52",
   "data_summary": {
    "total": 1000,
    "labels": {

@@ -114,8 +114,11 @@ def part_train():
         print("  %-14s %+.4f    %s" % (f, w, "更偏向正面" if w > 0 else "更偏向负面"))
     print()
     print("【卡方得分 TOP8】")
-    for f, s in res.chi2_top[:8]:
-        print("  %-14s %.2f" % (f, s))
+    if res.chi2_top:
+        for f, s in res.chi2_top[:8]:
+            print("  %-14s %.2f" % (f, s))
+    else:
+        print("  （当前配置未启用卡方特征选择，select_k=None；启用后可在此查看得分最高的特征）")
 
 
 def part_ablation():

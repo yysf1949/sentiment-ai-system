@@ -94,7 +94,7 @@ class SentimentApp:
         left.pack(side="left", padx=22, pady=10)
         tk.Label(left, text="SentimentAI · 中文评论情感分析系统", bg=NAVY, fg="#FFFFFF",
                  font=(FONT_UI, 17, "bold")).pack(anchor="w")
-        tk.Label(left, text="基于自实现多项式朴素贝叶斯 ｜ 否定修饰特征 + 卡方特征选择 ｜ 情感分析应用系统",
+        tk.Label(left, text="基于自实现多项式朴素贝叶斯 ｜ 否定修饰特征（卡方选择可选） ｜ 情感分析应用系统",
                  bg=NAVY, fg="#C5D3E8", font=(FONT_UI, 9)).pack(anchor="w", pady=(2, 0))
         self.badge = tk.Label(bar, text="", bg="#2B4C78", fg="#E8F0FB", font=(FONT_UI, 9),
                               padx=14, pady=7, justify="left")
