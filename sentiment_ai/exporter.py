@@ -116,12 +116,15 @@ class ResultExporter:
         n = len(labels)
         cell = 150
         pad_l, pad_t, pad_r, pad_b = 150, 112, 60, 80
-        w = pad_l + cell * n + pad_r + 16
+        f_title, f_lab, f_cell, f_pct, f_axis = _font(24, True), _font(19, True), _font(34, True), _font(15), _font(17)
+        title = "混淆矩阵（测试集，行=真实类别，列=预测类别）"
+        probe = ImageDraw.Draw(Image.new("RGB", (10, 10), "#FFFFFF"))
+        title_w = _text_w(probe, title, f_title)
+        w = max(pad_l + cell * n + pad_r + 16, int(title_w) + 80)
         h = pad_t + cell * n + pad_b
         img = Image.new("RGB", (w, h), "#FFFFFF")
         d = ImageDraw.Draw(img)
-        f_title, f_lab, f_cell, f_pct, f_axis = _font(24, True), _font(19, True), _font(34, True), _font(15), _font(17)
-        d.text((pad_l - 100, 20), "混淆矩阵（测试集，行=真实类别，列=预测类别）", font=f_title, fill=COLORS["navy"])
+        d.text(((w - title_w) / 2, 20), title, font=f_title, fill=COLORS["navy"])
         for j, lab in enumerate(labels):
             tw = _text_w(d, "预测：" + lab, f_axis)
             d.text((pad_l + cell * j + (cell - tw) / 2, pad_t - 34), "预测：" + lab, font=f_axis, fill=COLORS["gray"])
