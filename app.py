@@ -242,7 +242,7 @@ class SentimentApp:
         bar.pack_propagate(False)
         self.status = tk.Label(bar, text="就绪", bg="#E3EAF4", fg=NAVY, font=(FONT_UI, 9), anchor="w")
         self.status.pack(side="left", padx=16)
-        tk.Label(bar, text="2680201200830 礼擎 · 终结性考试", bg="#E3EAF4", fg=GRAY,
+        tk.Label(bar, text="2680201200830 周礼攀 · 终结性考试", bg="#E3EAF4", fg=GRAY,
                  font=(FONT_UI, 9)).pack(side="right", padx=16)
 
     # ------------------------------------------------------------------ 交互逻辑

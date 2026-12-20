@@ -2,7 +2,7 @@
 
 《软件开发技术基础》终结性考试大作业：一个完整的、纯 Python 实现的 AI 应用系统，覆盖 **数据输入 → 核心算法 → 结果展示 → 模型与结果导出** 全流程，采用面向对象架构（`DataReader` / `DataAnalyzer` / `ResultExporter` 等），不依赖任何机器学习框架。
 
-- 作者：礼擎（学号 2680201200830）
+- 作者：周礼攀（学号 2680201200830）
 - 仓库地址：<https://github.com/yysf1949/sentiment-ai-system>
 - 运行环境：Windows 11 / Python 3.14（仅标准库 + Pillow 用于图表绘制与测试校验）
 
